@@ -1,14 +1,27 @@
-// Service Worker — سكرابي Scrapi (نسخة المالك)
-// PWA: تخزين هيكل التطبيق للعمل دون اتصال. بيانات التطبيق كلها في localStorage على جهاز المالك فقط — لا تُرسل لأي مكان.
-var CACHE = 'scrapi-v1';
+// Service Worker — سكرابي Scrapi
+// PWA: تخزين هيكل التطبيق للعمل دون اتصال.
+var CACHE = 'scrapi-v3';
 var CORE = [
   './',
   './index.html',
+  './terms.html',
+  './privacy.html',
+  './auction-rules.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './images/hero.webp',
+  './images/banner.webp',
+  './images/iron.webp',
+  './images/copper.webp',
+  './images/aluminum.webp',
+  './images/cables.webp',
+  './images/batteries.webp',
+  './images/plastic.webp',
+  './images/equipment.webp',
+  './images/surplus.webp'
 ];
 
 self.addEventListener('install', function (e) {
