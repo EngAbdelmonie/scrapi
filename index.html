@@ -9,20 +9,20 @@
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="سكرابي Scrapi">
 <meta property="og:title" content="سكرابي Scrapi — سوق الخردة والرواكد الصناعية">
-<meta property="og:description" content="سوق إلكتروني سعودي لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن، بالبيع المباشر أو المزاد، بين شركات ومصانع وتجار موثّقين.">
+<meta property="og:description" content="سوق إلكتروني لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن في مصر والخليج والعالم، بالبيع المباشر أو المزاد، بين شركات ومصانع وتجار موثّقين — والإطلاق التجريبي الأول في السعودية.">
 <meta property="og:url" content="https://engabdelmonie.github.io/scrapi/">
 <meta property="og:image" content="https://engabdelmonie.github.io/scrapi/images/banner.webp">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"سكرابي Scrapi","url":"https://engabdelmonie.github.io/scrapi/","description":"سوق إلكتروني سعودي لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن بالمزاد أو البيع المباشر بين شركات موثقة.","areaServed":"SA"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"سكرابي Scrapi","url":"https://engabdelmonie.github.io/scrapi/","description":"سوق إلكتروني لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن بالمزاد أو البيع المباشر بين شركات موثقة في مصر والخليج والعالم.","areaServed":["EG","SA","AE","KW","QA","BH","OM"]}</script>
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="سكرابي Scrapi — سوق إلكتروني سعودي لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن، بالبيع المباشر أو المزاد، بين شركات ومصانع وتجار موثّقين." />
+    <meta name="description" content="سكرابي Scrapi — سوق إلكتروني لبيع وشراء الخردة والرواكد الصناعية وفائض المخازن في مصر والخليج والعالم، بالبيع المباشر أو المزاد، بين شركات ومصانع وتجار موثّقين — والإطلاق التجريبي الأول في السعودية." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230b1c30'/%3E%3Cg transform='translate(9 9) scale(1.25)' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8'/%3E%3Cpath d='M21 3v5h-5'/%3E%3Cpath d='M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16'/%3E%3Cpath d='M3 21v-5h5'/%3E%3C/g%3E%3Cpath d='M27.4 24l-1.7 2.9h-3.4L20.6 24l1.7-2.9h3.4z' fill='white'/%3E%3C/svg%3E" />
     <title>سكرابي Scrapi — سوق الخردة والرواكد الصناعية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       * { box-sizing: border-box; }
       :root{
         --bg:#eef1f4;
@@ -30,7 +30,7 @@
         --surface-2:#e6ebf0;
         --ink:#101d2c;
         --ink-soft:#3b4c5e;
-        --muted:#4d647c;
+        --muted:#62748a;
         --line:#d5dde5;
         --deep:#0b1c30;
         --deep-2:#12283f;
@@ -43,10 +43,6 @@
         --on-deep-muted:#aebfcf;
         --shadow:0 18px 40px -18px rgba(8,22,40,.28);
         --radius:18px;
-        --radius-sm:12px;
-        --radius-lg:26px;
-        --sp-1:.25rem; --sp-2:.5rem; --sp-3:.75rem; --sp-4:1rem; --sp-6:1.5rem; --sp-8:2rem;
-        --fs-caption:.8125rem; --fs-sm:.9375rem; --fs-base:1rem; --fs-md:1.125rem; --fs-lg:1.375rem;
       }
       @media (prefers-color-scheme: dark){
         :root{
@@ -62,8 +58,6 @@
         }
       }
       html{ scroll-behavior:smooth; }
-      :focus-visible{ outline:3px solid var(--green); outline-offset:2px; border-radius:6px; }
-      section[id], main[id]{ scroll-margin-top:76px; }
       body{
         margin:0;
         font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
@@ -85,18 +79,18 @@
         border-bottom:1px solid rgba(255,255,255,.08);
         color:var(--on-deep);
       }
-      .nav{ display:flex; align-items:center; gap:1.25rem; height:64px; }
-      .brand{ display:flex; align-items:center; gap:.55rem; text-decoration:none; font-weight:700; font-size:1.25rem; line-height:1; min-height:44px; }
-      .brand small{ display:block; font-size:.6875rem; letter-spacing:.28em; color:var(--green); font-weight:700; margin-top:.2rem; }
-      .nav-links{ display:flex; gap:1.25rem; margin-inline-start:auto; }
-      .nav-links a{ text-decoration:none; font-size:var(--fs-sm); font-weight:500; color:var(--on-deep); opacity:.92; padding:.55rem .15rem; white-space:nowrap; }
+      .nav{ display:flex; align-items:center; gap:1.5rem; height:72px; }
+      .brand{ display:flex; align-items:center; gap:.6rem; text-decoration:none; font-weight:700; font-size:1.35rem; line-height:1; }
+      .brand small{ display:block; font-size:.62rem; letter-spacing:.32em; color:var(--green); font-weight:700; margin-top:.2rem; }
+      .nav-links{ display:flex; gap:1.6rem; margin-inline-start:auto; }
+      .nav-links a{ text-decoration:none; font-size:.98rem; font-weight:500; color:var(--on-deep); opacity:.92; padding:.4rem 0; }
       .nav-links a:hover{ color:var(--green); opacity:1; }
       .nav-cta{ display:flex; align-items:center; gap:.7rem; }
       .btn{
         display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
         border:0; cursor:pointer; text-decoration:none;
         font-family:inherit; font-weight:700; font-size:1rem;
-        padding:.625rem 1.5rem; border-radius:999px; min-height:48px;
+        padding:.72rem 1.7rem; border-radius:999px; min-height:48px;
         transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
       }
       .btn:active{ transform:scale(.97); }
@@ -106,16 +100,16 @@
       .btn-ghost:hover{ border-color:var(--green); color:var(--green); }
       .btn-dark{ background:var(--deep); color:var(--on-deep); }
       .btn-dark:hover{ background:var(--deep-3); }
-      .btn-sm{ padding:.5rem 1.125rem; min-height:44px; font-size:var(--fs-sm); }
-      .menu-btn{ display:none; background:none; border:0; color:var(--on-deep); cursor:pointer; padding:.5rem; margin-inline-start:auto; width:44px; height:44px; place-items:center; border-radius:12px; }
-      .mobile-menu{ display:none; padding:0 0 .75rem; max-height:calc(100dvh - 56px); overflow:auto; }
-      .mobile-menu a{ display:block; padding:.8rem 0; min-height:48px; text-decoration:none; font-weight:600; font-size:var(--fs-base); border-top:1px solid rgba(255,255,255,.08); }
+      .btn-sm{ padding:.5rem 1.2rem; min-height:42px; font-size:.92rem; }
+      .menu-btn{ display:none; background:none; border:0; color:var(--on-deep); cursor:pointer; padding:.5rem; margin-inline-start:auto; }
+      .mobile-menu{ display:none; padding:0 0 1rem; }
+      .mobile-menu a{ display:block; padding:.65rem 0; text-decoration:none; font-weight:600; border-top:1px solid rgba(255,255,255,.08); }
       header.open .mobile-menu{ display:block; }
 
       /* ---------- Hero ---------- */
       .hero{
         position:relative; color:var(--on-deep);
-        padding:8.25rem 0 4.5rem;
+        padding:11.5rem 0 5.5rem;
         background:var(--deep);
         overflow:hidden;
       }
@@ -133,16 +127,16 @@
         background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14);
         border-radius:var(--radius); overflow:hidden;
       }
-      .hero-stats div{ background:rgba(8,22,40,.74); padding:1.1rem .8rem; text-align:center; }
+      .hero-stats div{ background:rgba(8,22,40,.74); padding:1.3rem .8rem; text-align:center; }
       .hero-stats b{ display:block; font-size:1.55rem; line-height:1.2; color:#fff; }
       .hero-stats b em{ font-style:normal; color:var(--green); }
-      .hero-stats span{ font-size:var(--fs-sm); color:var(--on-deep-muted); }
+      .hero-stats span{ font-size:.9rem; color:var(--on-deep-muted); }
 
       /* ---------- Sections ---------- */
-      section{ padding:5rem 0; }
+      section{ padding:5.2rem 0; }
       .sec-head{ max-width:720px; margin:0 auto 2.8rem; text-align:center; }
       .sec-head h2{ font-size:clamp(1.55rem, 3.4vw, 2.2rem); line-height:1.45; margin:0 0 .6rem; }
-      .sec-head p{ color:var(--muted); margin:0; font-size:var(--fs-base); }
+      .sec-head p{ color:var(--muted); margin:0; font-size:1.05rem; }
       .sec-head .rule{ width:52px; height:4px; border-radius:4px; background:var(--green); margin:0 auto 1.1rem; }
 
       .audiences{ padding:2.6rem 0 0; }
@@ -182,7 +176,7 @@
       .step p{ margin:0; color:var(--muted); font-size:.96rem; }
 
       /* Dark tech section */
-      .tech{ background:var(--deep); color:var(--on-deep); border-radius:var(--radius-lg); padding:4.2rem clamp(1.2rem,4vw,3.2rem); }
+      .tech{ background:var(--deep); color:var(--on-deep); border-radius:34px; padding:4.2rem clamp(1.2rem,4vw,3.2rem); }
       .tech .sec-head h2{ color:#fff; }
       .tech .sec-head p{ color:var(--on-deep-muted); }
       .tech-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2.2rem 1.6rem; max-width:960px; margin-inline:auto; }
@@ -226,7 +220,7 @@
       .dash-cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; }
       .dash-cards div{ background:var(--surface-2); border-radius:12px; padding:.8rem .9rem; }
       .dash-cards b{ display:block; font-size:1.15rem; line-height:1.3; }
-      .dash-cards span{ font-size:var(--fs-caption); color:var(--muted); }
+      .dash-cards span{ font-size:.8rem; color:var(--muted); }
       .bars{ display:flex; align-items:flex-end; gap:.55rem; height:110px; padding-top:.4rem; }
       .bars i{ flex:1; background:linear-gradient(180deg, var(--green), var(--green-strong)); border-radius:6px 6px 2px 2px; display:block; }
       .bars i.alt{ background:var(--deep-3); opacity:.35; }
@@ -268,7 +262,7 @@
       .lot .timer b{ color:#ffa25e; font-family:"Rubik",sans-serif; letter-spacing:.04em; }
       .lot .kind{
         position:absolute; top:.7rem; inset-inline-start:.7rem;
-        background:var(--green); color:#fff; font-weight:700; font-size:var(--fs-caption);
+        background:var(--green); color:#fff; font-weight:700; font-size:.8rem;
         padding:.22rem .75rem; border-radius:999px;
       }
       .lot-body{ padding:1.15rem 1.25rem 1.3rem; display:flex; flex-direction:column; gap:.55rem; flex:1; }
@@ -276,7 +270,7 @@
       .lot-meta{ display:flex; gap:1.1rem; flex-wrap:wrap; color:var(--muted); font-size:.9rem; }
       .lot-meta span{ display:inline-flex; align-items:center; gap:.35rem; }
       .lot-bid{ display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-top:auto; padding-top:.6rem; border-top:1px dashed var(--line); }
-      .lot-bid small{ display:block; color:var(--muted); font-size:var(--fs-caption); }
+      .lot-bid small{ display:block; color:var(--muted); font-size:.82rem; }
       .lot-bid b{ font-size:1.28rem; line-height:1.3; }
       .lot-bid b span{ font-size:.85rem; color:var(--muted); font-weight:600; }
       .lot .mine{ display:none; color:var(--green-strong); font-weight:700; font-size:.88rem; }
@@ -299,7 +293,7 @@
         display:grid; place-items:center; margin-bottom:.45rem;
       }
       .pay-card h3{ margin:0; font-size:1.08rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; }
-      .pay-card h3 .bdg{ background:var(--green); color:#fff; font-size:var(--fs-caption); font-weight:700; padding:.12rem .6rem; border-radius:999px; }
+      .pay-card h3 .bdg{ background:var(--green); color:#fff; font-size:.72rem; font-weight:700; padding:.12rem .6rem; border-radius:999px; }
       .pay-card p{ margin:0; color:var(--muted); font-size:.92rem; line-height:1.65; }
       .pay-card .ptime{ margin-top:auto; padding-top:.5rem; font-size:.84rem; font-weight:700; color:var(--green-strong); }
       .pay-panel{
@@ -350,7 +344,7 @@
         display:inline-flex; align-items:center; gap:.7rem; background:var(--deep); color:#fff;
         border:0; cursor:pointer; border-radius:14px; padding:.6rem 1.2rem; font-family:inherit; min-height:56px;
       }
-      .store-btn small{ display:block; font-size:var(--fs-caption); opacity:.8; line-height:1.2; text-align:start; }
+      .store-btn small{ display:block; font-size:.7rem; opacity:.75; line-height:1.2; text-align:start; }
       .store-btn b{ font-size:1rem; line-height:1.25; }
       .phones{ display:flex; justify-content:center; }
       .phone{
@@ -393,7 +387,7 @@
 
       /* Register */
       .register{
-        background:var(--deep); color:var(--on-deep); border-radius:var(--radius-lg);
+        background:var(--deep); color:var(--on-deep); border-radius:34px;
         padding:clamp(2rem,5vw,3.6rem); display:grid; grid-template-columns:1fr 1.1fr; gap:3rem;
       }
       .register h2{ color:#fff; font-size:clamp(1.5rem,3.2vw,2.1rem); line-height:1.45; margin:0 0 .8rem; }
@@ -411,7 +405,7 @@
         color:#fff; border-radius:12px; padding:.7rem 1rem; font-family:inherit; font-size:1rem; min-height:50px;
       }
       .field select option{ color:#101d2c; }
-      .field input::placeholder{ color:#9db2c6; }
+      .field input::placeholder{ color:#7e93a8; }
       .field input:focus, .field select:focus{ outline:2px solid var(--green); outline-offset:1px; }
       .form-2col{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
       .reg-done{ display:none; background:rgba(255,138,42,.13); border:1.5px solid rgba(255,138,42,.55); border-radius:16px; padding:1.4rem; }
@@ -420,10 +414,10 @@
       .reg-done.show{ display:block; }
 
       /* Footer */
-      footer{ background:var(--deep); color:var(--on-deep-muted); margin-top:5rem; }
+      footer{ background:var(--deep); color:var(--on-deep-muted); margin-top:5.2rem; }
       .foot{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2.4rem; padding:3.6rem 0 2.6rem; }
       .foot h4{ color:#fff; margin:0 0 1rem; font-size:1.05rem; }
-      .foot a{ display:block; text-decoration:none; padding:.55rem 0; font-size:var(--fs-sm); min-height:44px; }
+      .foot a{ display:block; text-decoration:none; padding:.32rem 0; font-size:.96rem; min-height:32px; }
       .foot a:hover{ color:var(--green); }
       .foot .brand{ color:#fff; margin-bottom:.8rem; }
       .foot p{ margin:0; font-size:.94rem; max-width:300px; }
@@ -472,13 +466,7 @@
       .reg-perks .tick{ color:var(--accent-lt); }
       footer .foot a:hover{ color:var(--accent-lt); }
 
-      @media (max-width: 1180px){
-        .nav-links{ gap:.85rem; }
-        .nav-links a{ font-size:.875rem; }
-      }
       @media (max-width: 1020px){
-        .nav-links{ display:none; }
-        .menu-btn{ display:grid; }
         .steps, .cats, .why{ grid-template-columns:repeat(2,1fr); }
         .lots{ grid-template-columns:repeat(2,1fr); }
         .tech-grid{ grid-template-columns:repeat(2,1fr); }
@@ -487,26 +475,16 @@
         .foot{ grid-template-columns:1fr 1fr; }
       }
       @media (max-width: 720px){
-        .nav{ height:56px; gap:.75rem; }
-        .brand{ font-size:1.125rem; }
-        .brand svg{ width:32px; height:32px; }
-        section[id], main[id]{ scroll-margin-top:64px; }
         .nav-links, .nav-cta .btn-ghost{ display:none; }
-        .menu-btn{ display:grid; }
-        .hero{ padding-top:6.75rem; padding-bottom:3.5rem; }
-        .hero p{ margin-bottom:1.6rem; }
-        .hero-stats{ margin-top:2.5rem; }
+        .menu-btn{ display:block; }
+        .hero{ padding-top:9rem; }
         .hero-stats{ grid-template-columns:repeat(2,1fr); }
         .steps, .cats, .why, .lots, .tech-grid, .pay-grid{ grid-template-columns:1fr; }
         .form-2col{ grid-template-columns:1fr; }
         .foot{ grid-template-columns:1fr; gap:1.8rem; }
-        section{ padding:3.5rem 0; }
+        section{ padding:3.8rem 0; }
         .banner-body{ padding:1.6rem; }
         .dash-cards{ grid-template-columns:1fr 1fr; }
-      }
-      @media (max-width: 400px){
-        .nav-cta{ display:none; }
-        .brand small{ letter-spacing:.22em; }
       }
       @media (prefers-reduced-motion: reduce){
         html{ scroll-behavior:auto; }
@@ -525,7 +503,7 @@
       <div class="wrap">
         <div class="nav">
           <a class="brand" href="#top" aria-label="سكرابي — الرئيسية">
-            <svg width="36" height="36" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <rect width="48" height="48" rx="11" fill="#0b1c30"/>
               <g transform="translate(9 9) scale(1.25)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></g>
               <path d="M27.4 24l-1.7 2.9h-3.4L20.6 24l1.7-2.9h3.4z" fill="#fff"/>
@@ -571,7 +549,7 @@
         <div class="hero-bg"><img src="images/hero.webp" alt="حفّار بمخلب هيدروليكي يفرز أكوام الخردة المعدنية في ساحة إعادة تدوير" /></div>
         <div class="wrap hero-inner">
           <h1>خردتك لها سوقها… <span class="hl">وسكرابي</span> يوصّلك له</h1>
-          <p>منصة سعودية تجمع المصانع والشركات التي لديها خردة ورواكد وفائض مخازن، مع تجار ومُعيدي تدوير موثّقين — بيع مباشر أو مزاد إلكتروني، وبأفضل سعر يوصله السوق.</p>
+          <p>منصة تجمع — في أسواق مصر والخليج والعالم — المصانع والشركات التي لديها خردة ورواكد وفائض مخازن، مع تجار ومُعيدي تدوير موثّقين — بيع مباشر أو مزاد إلكتروني، وبأفضل سعر يوصله السوق. والإطلاق التجريبي الأول ينطلق من السعودية.</p>
           <div class="hero-ctas">
             <a class="btn btn-green" href="#register">بِع خردتك</a>
             <a class="btn btn-ghost" href="#register">سجّل كتاجر</a>
@@ -1053,7 +1031,7 @@
           <div class="register">
             <div>
               <h2>انضم إلى سوق سكرابي</h2>
-              <p class="lead">سكرابي في مرحلة الإطلاق داخل المملكة. سجّل بيانات شركتك الآن وسيصلك إشعار فور فتح باب التداول — الأعضاء الأوائل يحصلون على عمولة مخفّضة في أول ثلاث صفقات.</p>
+              <p class="lead">سكرابي في مرحلة الإطلاق التجريبي — يبدأ من السعودية ضمن سوقه المستهدف: مصر والخليج والعالم. سجّل بيانات شركتك الآن وسيصلك إشعار فور فتح باب التداول — الأعضاء الأوائل يحصلون على عمولة مخفّضة في أول ثلاث صفقات.</p>
               <div class="reg-perks">
                 <div><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>تسجيل مجاني للمصانع والشركات والتجار</div>
                 <div><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>توثيق سريع بالسجل التجاري</div>
@@ -1132,7 +1110,7 @@
               </svg>
               <span>سكرابي<small class="latin">SCRAPI</small></span>
             </a>
-            <p>سوق الخردة والرواكد الصناعية في المملكة — نصل ما توقّف عند غيرك، بمن يحتاجه فعلاً.</p>
+            <p>سوق الخردة والرواكد الصناعية في مصر والخليج والعالم — نصل ما توقّف عند غيرك، بمن يحتاجه فعلاً.</p>
           </div>
           <div>
             <h4>الفئات</h4>
@@ -1231,7 +1209,7 @@
             note: 'تابع عروض الأسعار والمزادات والمدفوعات لحظة بلحظة من مكان واحد.',
             points: [
               ['01','تعاملات مرنة','بِع بسعر ثابت أو افتح مزاداً — أنت من يحدد الطريقة والحد الأدنى للسعر.'],
-              ['02','وصول أوسع','قائمتك تصل لشبكة التجار ومُعيدي التدوير الموثّقين في كل مناطق المملكة.'],
+              ['02','وصول أوسع','قائمتك تصل لشبكة التجار ومُعيدي التدوير الموثّقين في مصر والخليج والعالم.'],
               ['03','توافق مثالي','نطابق منتجك مع المشتري المناسب له في أسرع وقت ممكن، ونرشّح قوائمك لمن يطلبها.']
             ]
           },
