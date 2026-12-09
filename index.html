@@ -663,7 +663,7 @@
               <div class="tech-item">
                 <div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></div>
                 <h3>محفظة دفع آمنة</h3>
-                <p>ادفع بمدى وApple Pay وVisa وSTC Pay أو التحويل البنكي، أو من محفظة سكرابي — بقيمة محجوزة في الضمان حتى تأكيد الاستلام.</p>
+                <p>ادفع بمدى وApple Pay وVisa وSTC Pay أو التحويل البنكي — وكل قيمة تُحجز في ضمان شريك الدفع المرخّص حتى تأكيد الاستلام والوزن.</p>
               </div>
               <div class="tech-item">
                 <div class="ic"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12 7.6 16.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4A2 2 0 0 0 17 6.2V2"/></svg></div>
@@ -809,9 +809,9 @@
           <div class="pay-grid" id="payGrid" role="radiogroup" aria-label="اختر طريقة الدفع">
             <button type="button" class="pay-card selected" data-pay="wallet" role="radio" aria-checked="true">
               <span class="pic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a.6.6 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .7-1c2.9-.8 5.4-2 6.8-3.4a.7.7 0 0 1 1 0C13.9 3 16.4 4.2 19.3 5a1 1 0 0 1 .7 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
-              <h3>محفظة سكرابي <span class="bdg">ضمان الصفقة</span></h3>
-              <p>اشحن محفظتك مرة واحدة وادفع منها أي صفقة — المبلغ يبقى محجوزاً كضمان حتى تأكيد الاستلام.</p>
-              <span class="ptime">حجز فوري داخل المنصة</span>
+              <h3>ضمان الصفقة <span class="bdg">شريك مرخّص</span></h3>
+              <p>ادفع قيمة الصفقة بأي وسيلة، وتُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — سكرابي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.</p>
+              <span class="ptime">حجز فوري لدى الشريك المرخّص</span>
             </button>
             <button type="button" class="pay-card" data-pay="mada" role="radio" aria-checked="false">
               <span class="pic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>
@@ -847,8 +847,8 @@
 
           <div class="pay-panel">
             <div>
-              <h3 id="payDetailTitle">محفظة سكرابي — ضمان الصفقة</h3>
-              <p id="payDetailText">اشحن محفظتك مرة واحدة وادفع منها أي صفقة — المبلغ يبقى محجوزاً كضمان حتى تأكيد الاستلام.</p>
+              <h3 id="payDetailTitle">ضمان الصفقة — عبر شريك مرخّص</h3>
+              <p id="payDetailText">ادفع قيمة الصفقة بأي وسيلة، وتُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — سكرابي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.</p>
               <div class="pay-steps">
                 <div><span class="sn">1</span><span>ادفع قيمة الصفقة<small id="payStep1">تُحجز القيمة في ضمان شريك الدفع المرخّص فور إتمام الدفع.</small></span></div>
                 <div><span class="sn">2</span><span>استلم واوزن البضاعة<small>قارن الوزن والمواصفات الفعلية بما في القائمة.</small></span></div>
@@ -867,7 +867,7 @@
                   <input id="coName" type="text" placeholder="مثال: شركة الصناعات المتحدة" />
                 </div>
                 <div class="checkout-total"><span>المبلغ المطلوب حجزه في الضمان</span><b><span id="coAmount">0</span> <i>ر.س</i></b></div>
-                <button class="btn btn-green" type="submit" style="width:100%">أرسل طلب إتمام الصفقة — <span id="coMethodLabel">محفظة سكرابي</span></button>
+                <button class="btn btn-green" type="submit" style="width:100%">أرسل طلب إتمام الصفقة — <span id="coMethodLabel">ضمان الصفقة</span></button>
               </form>
               <div class="pay-done" id="payDone" role="status" style="margin-top:1rem">
                 <h4>تم إنشاء طلب إتمام الصفقة</h4>
@@ -937,7 +937,7 @@
               </div>
               <div>
                 <span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <div><h3>محفظة وتقارير</h3><p>كشف كامل بصفقاتك ومدفوعاتك وأرباحك، مع تقارير شهرية جاهزة.</p></div>
+                <div><h3>حسابك وتقاريرك</h3><p>كشف كامل بصفقاتك ومدفوعاتك وأرباحك، مع تقارير شهرية جاهزة.</p></div>
               </div>
             </div>
             <p style="margin-bottom:.8rem; font-weight:700; color:var(--ink)">تحميل التطبيق — يُطلق قريباً:</p>
@@ -1025,7 +1025,7 @@
             </details>
             <details>
               <summary>كيف يضمن سكرابي حقي كمبائع أو مشتري؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-              <p>قيمة الصفقة تُحجز في محفظة سكرابي عند الاتفاق، ولا تُحوّل للبائع إلا بعد تأكيد الاستلام والوزن من الطرفين. وإذا اختلف الوزن الفعلي عن المعلن، تُعدّل القيمة تلقائياً قبل الإفراج.</p>
+              <p>قيمة الصفقة تُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) عند الاتفاق، ولا تُحوّل للبائع إلا بعد تأكيد الاستلام والوزن من الطرفين. وإذا اختلف الوزن الفعلي عن المعلن، تُعدّل القيمة تلقائياً قبل الإفراج.</p>
             </details>
             <details>
               <summary>ما هي قاعدة «آخر 30 ثانية» في المزادات؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -1037,7 +1037,7 @@
             </details>
             <details>
               <summary>ما طرق الدفع المتاحة على سكرابي؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-              <p>عند الإطلاق ستتمكن من الدفع بمحفظة سكرابي، أو مدى، أو Apple Pay، أو Visa وMastercard، أو STC Pay، أو بالتحويل البنكي (IBAN) للصفقات الكبيرة — ويمكنك تجربة مسار الدفع التجريبي الآن في قسم «طرق الدفع». أيّاً كانت الوسيلة، تُحجز قيمة الصفقة في ضمان شريك الدفع المرخّص أولاً ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.</p>
+              <p>عند الإطلاق ستتمكن من الدفع عبر ضمان شريك الدفع المرخّص، أو مدى، أو Apple Pay، أو Visa وMastercard، أو STC Pay، أو بالتحويل البنكي (IBAN) للصفقات الكبيرة — ويمكنك تجربة مسار طلب إتمام الصفقة الآن في قسم «طرق الدفع». أيّاً كانت الوسيلة، تُحجز قيمة الصفقة في ضمان شريك الدفع المرخّص أولاً ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.</p>
             </details>
             <details>
               <summary>من يتولى النقل والتحميل؟<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -1094,7 +1094,7 @@
                   <label for="fPay">وسيلة الدفع المفضلة لصفقاتك</label>
                   <select id="fPay">
                     <option value="">اختر وسيلة الدفع…</option>
-                    <option>محفظة سكرابي — ضمان الصفقة</option>
+                    <option>ضمان الصفقة عبر شريك الدفع المرخّص</option>
                     <option>مدى</option>
                     <option>Apple Pay</option>
                     <option>Visa / Mastercard</option>
@@ -1105,6 +1105,16 @@
                 <div class="field">
                   <label for="fPhone">رقم الجوال (واتساب)</label>
                   <input id="fPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required />
+                </div>
+                <div class="form-2col">
+                  <div class="field">
+                    <label for="fContact">اسم مسؤول التواصل</label>
+                    <input id="fContact" type="text" placeholder="مثال: محمد العتيبي" required />
+                  </div>
+                  <div class="field">
+                    <label for="fEmail">البريد الإلكتروني (اختياري)</label>
+                    <input id="fEmail" type="email" inputmode="email" placeholder="name@company.com" />
+                  </div>
                 </div>
                 <button class="btn btn-green" type="submit" style="width:100%">سجّل اهتمامي — أخبرني عند الإطلاق</button>
               </form>
@@ -1374,9 +1384,9 @@
 
         /* ---------- Payments ---------- */
         var payMethods = {
-          wallet:   { label:'محفظة سكرابي', title:'محفظة سكرابي — ضمان الصفقة',
-                      text:'اشحن محفظتك مرة واحدة وادفع منها أي صفقة — المبلغ يبقى محجوزاً كضمان حتى تأكيد الاستلام.',
-                      step1:'تُخصم القيمة من رصيد محفظتك وتُحجز في ضمان شريك الدفع المرخّص فوراً.' },
+          wallet:   { label:'ضمان الصفقة', title:'ضمان الصفقة — عبر شريك مرخّص',
+                      text:'ادفع قيمة الصفقة بأي وسيلة، وتُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — سكرابي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.',
+                      step1:'تُحجز القيمة في ضمان شريك الدفع المرخّص فور إتمام الدفع — سكرابي لا يحتفظ بأموال العملاء.' },
           mada:     { label:'مدى', title:'مدى — بطاقة بنكية سعودية',
                       text:'ادفع مباشرة ببطاقة مدى من أي بنك سعودي — الوسيلة الأسرع والأكثر استخداماً داخل المملكة.',
                       step1:'يُطلب تأكيد العملية من بنكك، ثم تُحجز القيمة في ضمان شريك الدفع المرخّص فوراً.' },
@@ -1488,21 +1498,26 @@
           var city = document.getElementById('fCity').value;
           var cat = document.getElementById('fCat').value;
           var phone = document.getElementById('fPhone').value.trim();
+          var contact = document.getElementById('fContact').value.trim();
+          var email = document.getElementById('fEmail').value.trim();
           var payPref = document.getElementById('fPay').value;
-          if(!company || !city || !cat || !phone){
+          if(!company || !city || !cat || !phone || !contact){
             toast('فضلاً أكمل جميع الحقول قبل الإرسال.');
             return;
           }
-          lastSummary = 'طلب تسجيل في سكرابي Scrapi\nنوع الحساب: ' + accountType
+          var regRef = 'SCR-REG-' + Math.floor(100000 + Math.random() * 900000);
+          lastSummary = 'طلب تسجيل في سكرابي Scrapi\nرقم المرجع: ' + regRef + '\nنوع الحساب: ' + accountType
             + '\nالشركة: ' + company + '\nالمدينة: ' + city
             + '\nالنشاط الأساسي: ' + cat + '\nالجوال: ' + phone
+            + '\nمسؤول التواصل: ' + contact
+            + (email ? '\nالبريد الإلكتروني: ' + email : '')
             + (payPref ? '\nوسيلة الدفع المفضلة: ' + payPref : '');
           document.getElementById('regSummary').textContent = lastSummary
             + '\n\nسيتواصل معك فريق سكرابي على هذا الرقم عند فتح باب التسجيل.';
           var done = document.getElementById('regDone');
           done.classList.add('show');
           done.scrollIntoView({ behavior:'smooth', block:'center' });
-          toast('تم استلام طلبك بنجاح — أهلاً بك في سكرابي.');
+          toast('تم استلام طلبك بنجاح — رقم مرجعك ' + regRef + ' — أهلاً بك في سكرابي.');
           sendActions('regSend', lastSummary, 'scrapi-registration.txt');
         });
         document.getElementById('copyReg').addEventListener('click', function(){
