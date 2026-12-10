@@ -512,6 +512,43 @@
         html{ scroll-behavior:auto; }
         *{ transition:none !important; }
       }
+    
+      /* ===== إعادة الصياغة العالمية المعتمدة (دمج محلي 2026-12-10) ===== */
+      .hero{ padding:8.5rem 0 3.5rem; }
+      .hero-search{ display:flex; background:#fff; border-radius:14px; overflow:hidden; max-width:640px; margin:1.4rem auto 0; box-shadow:var(--shadow); }
+      .hero-search input{ flex:1; border:0; padding:.85rem 1rem; font-family:inherit; font-size:1rem; min-width:0; color:#101d2c; }
+      .hero-search button{ background:var(--green); color:#fff; border:0; padding:0 1.6rem; font-family:inherit; font-weight:700; cursor:pointer; }
+      .trust-chips{ display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; margin-top:1rem; }
+      .trust-chips span{ border:1px solid rgba(255,255,255,.35); color:#dce9f4; border-radius:999px; padding:.2rem .8rem; font-size:.82rem; }
+      .cat-badge{ display:inline-block; border-radius:999px; padding:.05rem .6rem; font-size:.72rem; font-weight:700; margin-inline-start:.4rem; vertical-align:middle; }
+      .cat-badge.pilot{ background:#e6f4ef; color:#0e7a5f; }
+      .cat-badge.soon{ background:#fdf0e6; color:#c2410c; }
+      .demo-badge{ background:#fdf0e6; color:#c2410c; border-radius:999px; padding:.1rem .7rem; font-size:.78rem; font-weight:700; white-space:nowrap; }
+      .lot{ cursor:pointer; }
+      .lot-detail{ display:none; margin-top:1.2rem; }
+      .lot-detail.show{ display:block; }
+      .ld-grid{ display:grid; grid-template-columns:1fr; gap:1rem; }
+      @media(min-width:900px){ .ld-grid{ grid-template-columns:1.6fr 1fr; } }
+      .ld-panel{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.2rem; }
+      .ld-panel img.main{ width:100%; height:280px; object-fit:cover; border-radius:14px; }
+      .ld-spec{ width:100%; border-collapse:collapse; font-size:.95rem; margin-top:.6rem; }
+      .ld-spec td{ padding:.5rem .3rem; border-bottom:1px solid var(--line); }
+      .ld-spec td:first-child{ color:var(--muted); width:40%; }
+      .ld-bid{ background:var(--deep); color:#fff; border-radius:16px; padding:1.3rem; }
+      .ld-bid .now{ font-size:2rem; font-weight:800; }
+      .ld-bid .lbl{ color:#cfe0ee; font-size:.85rem; }
+      .ld-bid p{ color:#dce9f4; font-size:.88rem; margin-top:.7rem; }
+      .ld-close{ background:none; border:1px solid var(--line); border-radius:10px; padding:.4rem 1rem; font-family:inherit; font-weight:700; cursor:pointer; color:var(--ink); }
+      .deal-steps{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.7rem; }
+      .deal-steps span{ flex:1; min-width:105px; background:var(--surface-2); border-radius:10px; padding:.5rem; text-align:center; font-size:.82rem; }
+      .deal-steps span.done{ background:#e6f4ef; color:#0e7a5f; font-weight:700; }
+      .deal-steps span.now{ background:var(--deep); color:#fff; font-weight:700; }
+      .dash-table{ width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.6rem; }
+      .dash-table td,.dash-table th{ padding:.55rem .3rem; border-bottom:1px solid var(--line); text-align:right; }
+      .dash-table th{ color:var(--muted); font-size:.8rem; }
+      .pill{ border-radius:999px; padding:.1rem .65rem; font-size:.78rem; font-weight:700; background:var(--surface-2); white-space:nowrap; }
+      .pill.ok{ background:#e6f4ef; color:#0e7a5f; } .pill.warn{ background:#fdf0e6; color:#c2410c; }
+      .foot-attr{ margin-top:.4rem; font-size:.9rem; }
     </style>
   <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#0b1c30" />
@@ -575,6 +612,16 @@
           <div class="hero-ctas">
             <a class="btn btn-green" href="#register">بِع خردتك</a>
             <a class="btn btn-ghost" href="#register">سجّل كتاجر</a>
+          </div>
+          <form class="hero-search" id="heroSearch" role="search">
+            <input id="heroSearchInput" type="search" placeholder="ابحث: حديد، ألومنيوم، نحاس، رواكد مخازن…" aria-label="ابحث في الإدراجات والمزادات" />
+            <button type="submit">ابحث</button>
+          </form>
+          <div class="trust-chips">
+            <span>شركات موثّقة بالسجل التجاري</span>
+            <span>وزن معتمد بشهادة ميزان</span>
+            <span>سكرابي لا يحتفظ بأموال العملاء</span>
+            <span>عمولة عند نجاح الصفقة فقط</span>
           </div>
           <div class="hero-stats">
             <div><b>8 <em>تصنيفات</em></b><span>رئيسية للخردة والرواكد</span></div>
@@ -728,6 +775,25 @@
             </div>
           </div>
         </div>
+
+          <div class="ld-panel" style="margin-top:1.2rem">
+            <h3>صفقة جارية — تتبع الضمان والوزن <span class="demo-badge">عرض توضيحي</span></h3>
+            <p style="color:var(--muted);font-size:.92rem">القيمة محجوزة لدى شريك الضمان المرخّص عند الإطلاق — سكرابي لا يحتفظ بأموال العملاء.</p>
+            <div class="deal-steps">
+              <span class="done">✓ الإرساء</span><span class="done">✓ حجز الضمان</span>
+              <span class="now">التحميل والوزن المعتمد</span><span>تأكيد الاستلام</span><span>الإفراج للبائع</span>
+            </div>
+            <table class="dash-table">
+              <tr><th>إدراجات البائع والمزادات الجارية (توضيحي)</th><th>الحالة</th><th>أعلى عرض</th></tr>
+              <tr><td>رواكد ألومنيوم — بروفايلات</td><td><span class="pill warn">مزاد جارٍ</span></td><td>41,700 ر.س</td></tr>
+              <tr><td>خردة حديد تسليح — قصاصات</td><td><span class="pill ok">بيع مباشر</span></td><td>1,450 ر.س/طن</td></tr>
+            </table>
+            <table class="dash-table">
+              <tr><th>عروض المشتري وتنبيهاته (توضيحي)</th><th>الحالة</th></tr>
+              <tr><td>رواكد ألومنيوم — جدة</td><td><span class="pill ok">الأعلى حالياً</span></td></tr>
+              <tr><td>بحث محفوظ: حديد · المنطقة الشرقية</td><td><span class="pill">تنبيه فوري عند إدراج جديد</span></td></tr>
+            </table>
+          </div>
       </section>
 
       <!-- Categories -->
@@ -741,35 +807,35 @@
           <div class="cats">
             <button class="cat" data-filter="iron">
               <img src="images/iron.webp" alt="كومة كبيرة من خردة الحديد والصلب الصدئة" loading="lazy" />
-              <div><h3>حديد وصلب</h3><p>خردة هياكل، حديد تسليح، صفائح وقطع غيار مصانع</p></div>
+              <div><h3>حديد وصلب<span class="cat-badge pilot">إطلاق تجريبي</span></h3><p>خردة هياكل، حديد تسليح، صفائح وقطع غيار مصانع</p></div>
             </button>
             <button class="cat" data-filter="copper">
               <img src="images/copper.webp" alt="كومة من أسلاك النحاس الخردة اللامعة" loading="lazy" />
-              <div><h3>نحاس</h3><p>نحاس أحمر وأصفر، أسلاك مجردة، مواسير ومبادلات حرارية</p></div>
+              <div><h3>نحاس<span class="cat-badge soon">قريباً</span></h3><p>نحاس أحمر وأصفر، أسلاك مجردة، مواسير ومبادلات حرارية</p></div>
             </button>
             <button class="cat" data-filter="aluminum">
               <img src="images/aluminum.webp" alt="منشأة إعادة تدوير الألومنيوم وبروفايلات ألومنيوم خردة" loading="lazy" />
-              <div><h3>ألومنيوم</h3><p>بروفايلات، جنوط، قوالب صب، وخردة خطوط إنتاج</p></div>
+              <div><h3>ألومنيوم<span class="cat-badge pilot">إطلاق تجريبي</span></h3><p>بروفايلات، جنوط، قوالب صب، وخردة خطوط إنتاج</p></div>
             </button>
             <button class="cat" data-filter="cables">
               <img src="images/cables.webp" alt="أكوام من الكابلات الكهربائية الخردة الملونة" loading="lazy" />
-              <div><h3>كابلات وأسلاك</h3><p>كابلات كهرباء واتصالات بعزلها أو مجردة، بكرات كاملة</p></div>
+              <div><h3>كابلات وأسلاك<span class="cat-badge soon">قريباً</span></h3><p>كابلات كهرباء واتصالات بعزلها أو مجردة، بكرات كاملة</p></div>
             </button>
             <button class="cat" data-filter="batteries">
               <img src="images/batteries.webp" alt="كومة من بطاريات السيارات المستعملة المعدة لإعادة التدوير" loading="lazy" />
-              <div><h3>بطاريات</h3><p>بطاريات سيارات وشاحنات ومعدات، تُباع بالطن أو بالحبة</p></div>
+              <div><h3>بطاريات<span class="cat-badge soon">قريباً</span></h3><p>بطاريات سيارات وشاحنات ومعدات، تُباع بالطن أو بالحبة</p></div>
             </button>
             <button class="cat" data-filter="plastic">
               <img src="images/plastic.webp" alt="بالات بلاستيك مضغوطة مرتبة حسب اللون داخل مستودع" loading="lazy" />
-              <div><h3>بلاستيك</h3><p>بالات مضغوطة، خردة حقن ونفخ، وأغطية صناعية</p></div>
+              <div><h3>بلاستيك<span class="cat-badge soon">قريباً</span></h3><p>بالات مضغوطة، خردة حقن ونفخ، وأغطية صناعية</p></div>
             </button>
             <button class="cat" data-filter="equipment">
               <img src="images/equipment.webp" alt="صف من الحفارات والمعدات الثقيلة المستعملة المعروضة للبيع" loading="lazy" />
-              <div><h3>معدات ومولدات</h3><p>معدات ثقيلة، مولدات، ضواغط، وخطوط إنتاج كاملة</p></div>
+              <div><h3>معدات ومولدات<span class="cat-badge soon">قريباً</span></h3><p>معدات ثقيلة، مولدات، ضواغط، وخطوط إنتاج كاملة</p></div>
             </button>
             <button class="cat" data-filter="surplus">
               <img src="images/surplus.webp" alt="رافعة شوكية بجانب طبالي بضائع داخل مستودع كبير" loading="lazy" />
-              <div><h3>رواكد وفائض مخازن</h3><p>مخزون راكد، قطع غيار فائضة، وأثاث وتجهيزات مستعملة</p></div>
+              <div><h3>رواكد وفائض مخازن<span class="cat-badge soon">قريباً</span></h3><p>مخزون راكد، قطع غيار فائضة، وأثاث وتجهيزات مستعملة</p></div>
             </button>
           </div>
         </div>
@@ -780,7 +846,7 @@
         <div class="wrap">
           <div class="sec-head">
             <div class="rule"></div>
-            <h2>مزادات سكرابي الإلكترونية</h2>
+            <h2>مزادات سكرابي الإلكترونية <span class="demo-badge">عروض توضيحية — مرحلة ما قبل الإطلاق</span></h2>
             <p>أمثلة توضيحية لقوائم من تصنيفات المنصة كما ستظهر عند الإطلاق — جرّب المزايدة بنفسك، وأي عرض في آخر ٣٠ ثانية يمدّد وقت المزاد.</p>
           </div>
           <div class="filters" id="lotFilters" role="group" aria-label="تصفية المزادات حسب التصنيف">
@@ -795,6 +861,46 @@
             <button data-filter="surplus">رواكد مخازن</button>
           </div>
           <div class="lots" id="lotsGrid"></div>
+        </div>
+      </section>
+
+
+      <!-- Lot detail (redesign model integrated) -->
+      <section id="lotDetail" class="lot-detail" style="padding-top:0" aria-live="polite">
+        <div class="wrap">
+          <div class="ld-grid">
+            <div class="ld-panel">
+              <img class="main" id="ldImg" src="images/aluminum.webp" alt="صورة الإدراج" />
+              <h2 id="ldTitle" style="margin-top:1rem">—</h2>
+              <p><span class="demo-badge">مزاد محاكاة توضيحي — ما قبل الإطلاق</span></p>
+              <table class="ld-spec">
+                <tr><td>التصنيف</td><td id="ldKind">—</td></tr>
+                <tr><td>الكمية والوزن</td><td id="ldQty">— (التسوية على الوزن المعتمد بشهادة ميزان)</td></tr>
+                <tr><td>الموقع</td><td id="ldCity">—</td></tr>
+                <tr><td>شروط التسليم</td><td>استلام من موقع البائع بعد الإرساء وفق قواعد المزادات المنشورة</td></tr>
+              </table>
+              <h3 style="margin-top:1rem">كيف تتم الصفقة بأمان؟</h3>
+              <ul>
+                <li>عند الإطلاق: قيمة الصفقة تُحجز لدى شريك مدفوعات مرخّص من ساما — سكرابي لا يحتفظ بأموال العملاء أبداً.</li>
+                <li>الإفراج للبائع بعد تأكيد الاستلام والوزن المعتمد، والاعتراض على الوزن قبل الإفراج.</li>
+                <li>عمولة سكرابي عند نجاح الصفقة فقط: 3% حتى 250 ألف ر.س، 2.5% حتى 600 ألف، 2% فوق ذلك — ظاهرة قبل التأكيد.</li>
+              </ul>
+              <button type="button" class="ld-close" id="ldClose">إغلاق التفاصيل</button>
+            </div>
+            <div>
+              <div class="ld-bid">
+                <p class="lbl">أعلى عرض حالياً (محاكاة توضيحية)</p>
+                <div class="now" id="ldBid">—</div>
+                <p class="lbl" id="ldMeta">—</p>
+                <button type="button" class="btn btn-green" id="ldBidBtn" style="width:100%;margin-top:.8rem">زايد الآن (محاكاة)</button>
+                <p>العروض ملزمة عند الإطلاق الفعلي. أي عرض في آخر 30 ثانية يمدّد المزاد 30 ثانية (ضد القنص)، والانسحاب بعد الإرساء خاضع لضوابط الانسحاب في قواعد المزادات.</p>
+              </div>
+              <div class="ld-panel" style="margin-top:1rem">
+                <b>بائع موثّق بالسجل التجاري</b>
+                <p style="color:var(--muted);font-size:.9rem">هوية البائع وبيانات التواصل المباشر تظهر للطرفين بعد إرساء الصفقة فقط، حمايةً من الاتفاق الجانبي. أرقام الصفقات المكتملة تُعرض عند الإطلاق الفعلي.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1170,7 +1276,7 @@
             <a href="#how">كيف يعمل سكرابي؟</a>
           </div>
         </div>
-        <div class="foot-base">© جميع الحقوق محفوظة 2026 سكرابي Scrapi</div>
+        <div class="foot-base">© جميع الحقوق محفوظة 2026 سكرابي Scrapi<div class="foot-attr">أحد مشاريع إدارلي Idarly، يملكها ويديرها المهندس عبدالمنعم درويش</div></div>
       </div>
     </footer>
 
@@ -1544,5 +1650,76 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
       <a href="#pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c-.7-1.2-2.6-2-5-2-3 0-5 1.3-5 3.2 0 4.9 10 2.4 10 7.1 0 1.9-2 3.2-5 3.2-2.4 0-4.3-.8-5-2"/></svg>الأسعار</a>
       <button type="button" id="moreBtn" aria-label="المزيد من الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>المزيد</button>
     </nav>
-</body>
+
+    <script>
+      (function(){
+        "use strict";
+        var form = document.getElementById('heroSearch');
+        var input = document.getElementById('heroSearchInput');
+        if(form && input){
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            var q = input.value.trim();
+            document.querySelectorAll('#lotsGrid .lot').forEach(function(card){
+              var show = !q || card.textContent.indexOf(q) !== -1;
+              card.classList.toggle('hidden-lot', !show);
+            });
+            document.getElementById('auctions').scrollIntoView({ behavior:'smooth' });
+          });
+          input.addEventListener('input', function(){
+            if(!input.value.trim()){
+              document.querySelectorAll('#lotsGrid .lot').forEach(function(c){ c.classList.remove('hidden-lot'); });
+            }
+          });
+        }
+        var detail = document.getElementById('lotDetail');
+        var currentId = null;
+        function fillFromCard(card){
+          if(!card) return;
+          var img = card.querySelector('img');
+          document.getElementById('ldImg').src = img ? img.getAttribute('src') : '';
+          document.getElementById('ldImg').alt = img ? img.alt : '';
+          document.getElementById('ldTitle').textContent = card.querySelector('h3').textContent;
+          var kind = card.querySelector('.kind');
+          document.getElementById('ldKind').textContent = kind ? kind.textContent : '—';
+          var meta = card.querySelectorAll('.lot-meta span');
+          document.getElementById('ldQty').textContent = (meta[0] ? meta[0].textContent.trim() : '—') + ' (التسوية على الوزن المعتمد بشهادة ميزان)';
+          document.getElementById('ldCity').textContent = meta[1] ? meta[1].textContent.trim() : '—';
+          var bid = card.querySelector('.lot-bid b');
+          document.getElementById('ldBid').textContent = bid ? bid.textContent : '—';
+          var timer = card.querySelector('[data-countdown]');
+          document.getElementById('ldMeta').textContent = (meta[2] ? meta[2].textContent.trim() : '') + (timer ? ' · ينتهي خلال ' + timer.textContent : '');
+        }
+        var grid = document.getElementById('lotsGrid');
+        if(grid && detail){
+          grid.addEventListener('click', function(e){
+            if(e.target.closest('[data-bid]')) return;
+            var card = e.target.closest('.lot');
+            if(!card) return;
+            currentId = card.getAttribute('data-id');
+            fillFromCard(card);
+            detail.classList.add('show');
+            detail.scrollIntoView({ behavior:'smooth' });
+          });
+        }
+        var bidBtn = document.getElementById('ldBidBtn');
+        if(bidBtn){
+          bidBtn.addEventListener('click', function(){
+            if(!currentId) return;
+            var btn = grid.querySelector('[data-bid="' + currentId + '"]');
+            if(btn){ btn.click(); }
+            fillFromCard(grid.querySelector('.lot[data-id="' + currentId + '"]'));
+          });
+        }
+        var m = (location.hash || '').match(/^#lot-(\d+)$/);
+        if(m && grid && detail){
+          var card = grid.querySelector('.lot[data-id="' + m[1] + '"]');
+          if(card){ currentId = m[1]; fillFromCard(card); detail.classList.add('show');
+            setTimeout(function(){ detail.scrollIntoView(); }, 60); }
+        }
+        var closeBtn = document.getElementById('ldClose');
+        if(closeBtn){ closeBtn.addEventListener('click', function(){ detail.classList.remove('show'); }); }
+      })();
+    </script>
+  </body>
 </html>
