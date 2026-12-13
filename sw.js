@@ -1,12 +1,16 @@
 // Service Worker — سكرابي Scrapi
 // PWA: تخزين هيكل التطبيق للعمل دون اتصال.
-var CACHE = 'scrapi-v8';
+var CACHE = 'scrapi-v9';
 var CORE = [
   './',
   './index.html',
   './terms.html',
   './privacy.html',
   './auction-rules.html',
+  './iron.html',
+  './aluminum.html',
+  './assets/site.css',
+  './assets/site.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
