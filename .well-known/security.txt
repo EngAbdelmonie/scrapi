@@ -1,0 +1,6 @@
+Contact: https://wa.me/201156307605
+Preferred-Languages: ar, en
+Canonical: https://engabdelmonie.github.io/scrapi/.well-known/security.txt
+
+
+
