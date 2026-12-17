@@ -1,0 +1,11 @@
+# سكرابي Scrapi
+
+> سوق الخردة والرواكد الصناعية وفائض المخازن بين المنشآت الموثقة بالسجل التجاري — مصر والخليج والعالم. أحد مشاريع إدارلي Idarly. الإطلاق التجريبي قريباً.
+
+## الصفحات
+- [الرئيسية](https://engabdelmonie.github.io/scrapi/)
+- [الحديد](https://engabdelmonie.github.io/scrapi/iron.html)
+- [الألومنيوم](https://engabdelmonie.github.io/scrapi/aluminum.html)
+- [الشروط والأحكام](https://engabdelmonie.github.io/scrapi/terms.html)
+- [سياسة الخصوصية](https://engabdelmonie.github.io/scrapi/privacy.html)
+- [قواعد المزادات](https://engabdelmonie.github.io/scrapi/auction-rules.html)
