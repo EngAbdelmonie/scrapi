@@ -19,7 +19,7 @@
           }
           if(CONFIG.EMAIL){
             var em = mk('إرسال بالبريد', 'btn-ghost');
-            em.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('طلب سكرابي Scrapi') + '&body=' + encodeURIComponent(text);
+            em.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent('طلب راكدلي Rakidly') + '&body=' + encodeURIComponent(text);
             c.appendChild(em);
           }
           var dl = document.createElement('button');
@@ -208,8 +208,8 @@
         /* ---------- Payments ---------- */
         var payMethods = {
           wallet:   { label:'ضمان الصفقة', title:'ضمان الصفقة — عبر شريك مرخّص',
-                      text:'ادفع قيمة الصفقة بأي وسيلة، وتُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — سكرابي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.',
-                      step1:'تُحجز القيمة في ضمان شريك الدفع المرخّص فور إتمام الدفع — سكرابي لا يحتفظ بأموال العملاء.' },
+                      text:'ادفع قيمة الصفقة بأي وسيلة، وتُحجز لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — راكدلي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن.',
+                      step1:'تُحجز القيمة في ضمان شريك الدفع المرخّص فور إتمام الدفع — راكدلي لا يحتفظ بأموال العملاء.' },
           mada:     { label:'مدى', title:'مدى — بطاقة بنكية سعودية',
                       text:'ادفع مباشرة ببطاقة مدى من أي بنك سعودي — الوسيلة الأسرع والأكثر استخداماً داخل المملكة.',
                       step1:'يُطلب تأكيد العملية من بنكك، ثم تُحجز القيمة في ضمان شريك الدفع المرخّص فوراً.' },
@@ -272,14 +272,14 @@
           var lot = currentLot();
           var m = payMethods[currentPay];
           var ref = 'SCP-PAY-' + Math.floor(100000 + Math.random() * 900000);
-          lastPaySummary = 'طلب إتمام صفقة — سكرابي Scrapi\nرقم المرجع: ' + ref
+          lastPaySummary = 'طلب إتمام صفقة — راكدلي Rakidly\nرقم المرجع: ' + ref
             + '\nالصفقة: ' + lot.kind + ' — ' + lot.title
             + '\nالكمية: ' + lot.qty + ' · المدينة: ' + lot.city
             + '\nقيمة الصفقة: ' + fmt(lot.bid) + ' ر.س'
             + '\nوسيلة الدفع: ' + m.label
             + '\nالشركة الدافعة: ' + name;
           document.getElementById('paySummary').textContent = lastPaySummary
-            + '\n\nطلب إتمام صفقة — مرحلة ما قبل الإطلاق: لم يُخصم أي مبلغ. عند الإطلاق الرسمي تُحجز القيمة لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — سكرابي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن من حسابك.';
+            + '\n\nطلب إتمام صفقة — مرحلة ما قبل الإطلاق: لم يُخصم أي مبلغ. عند الإطلاق الرسمي تُحجز القيمة لدى شريك مدفوعات مرخّص من البنك المركزي السعودي (ساما) — راكدلي لا يحتفظ بأموال العملاء — ولا تُفرج للبائع إلا بعد تأكيدك الاستلام والوزن من حسابك.';
           var done = document.getElementById('payDone');
           done.classList.add('show');
           done.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -298,7 +298,7 @@
         /* ---------- Store buttons ---------- */
         document.querySelectorAll('.store-btn').forEach(function(b){
           b.addEventListener('click', function(){
-            toast('تطبيق سكرابي يُطلق قريباً على ' + b.getAttribute('data-store') + ' — سجّل حسابك وسيصلك رابط التحميل عند الإطلاق.');
+            toast('تطبيق راكدلي يُطلق قريباً على ' + b.getAttribute('data-store') + ' — سجّل حسابك وسيصلك رابط التحميل عند الإطلاق.');
           });
         });
 
@@ -329,18 +329,18 @@
             return;
           }
           var regRef = 'SCR-REG-' + Math.floor(100000 + Math.random() * 900000);
-          lastSummary = 'طلب تسجيل في سكرابي Scrapi\nرقم المرجع: ' + regRef + '\nنوع الحساب: ' + accountType
+          lastSummary = 'طلب تسجيل في راكدلي Rakidly\nرقم المرجع: ' + regRef + '\nنوع الحساب: ' + accountType
             + '\nالشركة: ' + company + '\nالمدينة: ' + city
             + '\nالنشاط الأساسي: ' + cat + '\nالجوال: ' + phone
             + '\nمسؤول التواصل: ' + contact
             + (email ? '\nالبريد الإلكتروني: ' + email : '')
             + (payPref ? '\nوسيلة الدفع المفضلة: ' + payPref : '');
           document.getElementById('regSummary').textContent = lastSummary
-            + '\n\nسيتواصل معك فريق سكرابي على هذا الرقم عند فتح باب التسجيل.';
+            + '\n\nسيتواصل معك فريق راكدلي على هذا الرقم عند فتح باب التسجيل.';
           var done = document.getElementById('regDone');
           done.classList.add('show');
           done.scrollIntoView({ behavior:'smooth', block:'center' });
-          toast('تم استلام طلبك بنجاح — رقم مرجعك ' + regRef + ' — أهلاً بك في سكرابي.');
+          toast('تم استلام طلبك بنجاح — رقم مرجعك ' + regRef + ' — أهلاً بك في راكدلي.');
           sendActions('regSend', lastSummary, 'scrapi-registration.txt');
         });
         document.getElementById('copyReg').addEventListener('click', function(){
