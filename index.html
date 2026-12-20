@@ -84,7 +84,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <!-- Hero -->
       <div class="hero">
         <div class="hero-bg"><img src="images/hero.webp" alt="حفّار بمخلب هيدروليكي يفرز أكوام الخردة المعدنية في ساحة إعادة تدوير" width="1600" height="820" /></div>
@@ -453,7 +453,8 @@
                 </div>
                 <div class="field">
                   <label for="coName">اسم الشركة الدافعة</label>
-                  <input id="coName" type="text" placeholder="مثال: شركة الصناعات المتحدة" />
+                  <input id="coName" type="text" placeholder="مثال: شركة الصناعات المتحدة" aria-describedby="coName-error" />
+                  <p class="field-error" id="coName-error" role="alert" hidden></p>
                 </div>
                 <div class="checkout-total"><span>المبلغ المطلوب حجزه في الضمان</span><b><span id="coAmount">0</span> <i>ر.س</i></b></div>
                 <button class="btn btn-green" type="submit" style="width:100%">أرسل طلب إتمام الصفقة — <span id="coMethodLabel">ضمان الصفقة</span></button>
@@ -657,26 +658,29 @@
                 </div>
                 <div class="field">
                   <label for="fCompany">اسم الشركة أو المنشأة</label>
-                  <input id="fCompany" type="text" placeholder="مثال: شركة الصناعات المتحدة" required />
+                  <input id="fCompany" type="text" placeholder="مثال: شركة الصناعات المتحدة" required aria-describedby="fCompany-error" />
+                  <p class="field-error" id="fCompany-error" role="alert" hidden></p>
                 </div>
                 <div class="form-2col">
                   <div class="field">
                     <label for="fCity">المدينة</label>
-                    <select id="fCity" required>
+                    <select id="fCity" required aria-describedby="fCity-error">
                       <option value="">اختر المدينة…</option>
                       <option>الرياض</option><option>جدة</option><option>الدمام</option>
                       <option>الجبيل</option><option>ينبع</option><option>مكة المكرمة</option>
                       <option>المدينة المنورة</option><option>أخرى</option>
                     </select>
+                    <p class="field-error" id="fCity-error" role="alert" hidden></p>
                   </div>
                   <div class="field">
                     <label for="fCat">النشاط / نوع الخردة الأساسي</label>
-                    <select id="fCat" required>
+                    <select id="fCat" required aria-describedby="fCat-error">
                       <option value="">اختر…</option>
                       <option>حديد وصلب</option><option>نحاس</option><option>ألومنيوم</option>
                       <option>كابلات وأسلاك</option><option>بطاريات</option><option>بلاستيك</option>
                       <option>معدات ومولدات</option><option>رواكد وفائض مخازن</option><option>نشاط مختلط</option>
                     </select>
+                    <p class="field-error" id="fCat-error" role="alert" hidden></p>
                   </div>
                 </div>
                 <div class="field">
@@ -693,12 +697,14 @@
                 </div>
                 <div class="field">
                   <label for="fPhone">رقم الجوال (واتساب)</label>
-                  <input id="fPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required />
+                  <input id="fPhone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" required aria-describedby="fPhone-error" />
+                  <p class="field-error" id="fPhone-error" role="alert" hidden></p>
                 </div>
                 <div class="form-2col">
                   <div class="field">
                     <label for="fContact">اسم مسؤول التواصل</label>
-                    <input id="fContact" type="text" placeholder="مثال: محمد العتيبي" required />
+                    <input id="fContact" type="text" placeholder="مثال: محمد العتيبي" required aria-describedby="fContact-error" />
+                    <p class="field-error" id="fContact-error" role="alert" hidden></p>
                   </div>
                   <div class="field">
                     <label for="fEmail">البريد الإلكتروني (اختياري)</label>
