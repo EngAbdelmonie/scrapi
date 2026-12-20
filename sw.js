@@ -1,6 +1,6 @@
-// Service Worker — سكرابي Scrapi
+// Service Worker — راكدلي Rakidly
 // PWA: تخزين هيكل التطبيق للعمل دون اتصال.
-var CACHE = 'scrapi-v9';
+var CACHE = 'rakidly-v10';
 var CORE = [
   './',
   './index.html',
