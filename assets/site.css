@@ -491,6 +491,7 @@
     
       /* ===== إعادة الصياغة العالمية المعتمدة (دمج محلي 2026-12-10) ===== */
       .hero{ padding:8.5rem 0 3.5rem; }
+      .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
       .hero-search{ display:flex; background:#fff; border-radius:14px; overflow:hidden; max-width:640px; margin:1.4rem auto 0; box-shadow:var(--shadow); }
       .hero-search input{ flex:1; border:0; padding:.85rem 1rem; font-family:inherit; font-size:1rem; min-width:0; color:#101d2c; }
       .hero-search button{ background:var(--green); color:#fff; border:0; padding:0 1.6rem; font-family:inherit; font-weight:700; cursor:pointer; }
