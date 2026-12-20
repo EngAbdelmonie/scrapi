@@ -42,6 +42,17 @@
           toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3400);
         }
         function fmt(n){ return n.toLocaleString('en-US'); }
+        function setFieldError(id, msg){
+          var f = document.getElementById(id), e = document.getElementById(id + '-error');
+          if(f) f.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          if(e){ e.textContent = msg || ''; e.hidden = !msg; }
+          return f;
+        }
+        ['coName','fCompany','fCity','fCat','fPhone','fContact'].forEach(function(id){
+          var f = document.getElementById(id);
+          if(f){ f.addEventListener('input', function(){ setFieldError(id, ''); });
+                 f.addEventListener('change', function(){ setFieldError(id, ''); }); }
+        });
 
         /* ---------- Mobile menu ---------- */
         var header = document.getElementById('siteHeader');
@@ -57,6 +68,15 @@
         document.addEventListener('DOMContentLoaded', function(){
           var moreBtn = document.getElementById('moreBtn');
           if(moreBtn) moreBtn.addEventListener('click', toggleMenu);
+        });
+        document.addEventListener('keydown', function(e){
+          if(e.key === 'Escape' && header.classList.contains('open')){
+            header.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            var mb = document.getElementById('moreBtn');
+            if(mb) mb.setAttribute('aria-expanded', 'false');
+            menuBtn.focus();
+          }
         });
         header.querySelectorAll('.mobile-menu a').forEach(function(a){
           a.addEventListener('click', function(){
@@ -146,6 +166,7 @@
               + '<span class="mine">أنت صاحب أعلى عرض حالياً</span>'
               + '<div class="lot-bid"><div><small>أعلى عرض حالي</small><b>'+fmt(l.bid)+' <span>ر.س</span></b></div>'
               + '<button class="btn btn-green btn-sm" data-bid="'+l.id+'" type="button">زايد الآن</button></div>'
+              + '<button class="lot-detail-btn" data-detail="'+l.id+'" type="button" aria-label="عرض تفاصيل: '+l.title+'">عرض التفاصيل</button>'
               + '</div></article>';
           }).join('');
         }
@@ -191,7 +212,9 @@
             card.classList.toggle('hidden-lot', !show);
           });
           document.querySelectorAll('#lotFilters button').forEach(function(b){
-            b.classList.toggle('active', b.getAttribute('data-filter') === f);
+            var on = b.getAttribute('data-filter') === f;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
         }
         document.getElementById('lotFilters').addEventListener('click', function(e){
@@ -268,7 +291,9 @@
         document.getElementById('checkoutForm').addEventListener('submit', function(e){
           e.preventDefault();
           var name = document.getElementById('coName').value.trim();
-          if(!name){ toast('فضلاً اكتب اسم الشركة الدافعة قبل إتمام الدفع.'); return; }
+          if(!name){ var nf = setFieldError('coName', 'فضلاً اكتب اسم الشركة الدافعة قبل إتمام الدفع.');
+            toast('فضلاً اكتب اسم الشركة الدافعة قبل إتمام الدفع.'); if(nf) nf.focus(); return; }
+          setFieldError('coName', '');
           var lot = currentLot();
           var m = payMethods[currentPay];
           var ref = 'SCP-PAY-' + Math.floor(100000 + Math.random() * 900000);
@@ -310,6 +335,8 @@
           accountType = t;
           regSeller.classList.toggle('active', t === 'بائع');
           regBuyer.classList.toggle('active', t !== 'بائع');
+          regSeller.setAttribute('aria-pressed', t === 'بائع' ? 'true' : 'false');
+          regBuyer.setAttribute('aria-pressed', t !== 'بائع' ? 'true' : 'false');
         }
         regSeller.addEventListener('click', function(){ setAccount('بائع'); });
         regBuyer.addEventListener('click', function(){ setAccount('مشتري / تاجر'); });
@@ -324,8 +351,19 @@
           var contact = document.getElementById('fContact').value.trim();
           var email = document.getElementById('fEmail').value.trim();
           var payPref = document.getElementById('fPay').value;
-          if(!company || !city || !cat || !phone || !contact){
+          var req = [['fCompany', company, 'فضلاً اكتب اسم الشركة أو المنشأة.'],
+                     ['fCity', city, 'فضلاً اختر المدينة.'],
+                     ['fCat', cat, 'فضلاً اختر النشاط الأساسي.'],
+                     ['fPhone', phone, 'فضلاً اكتب رقم الجوال (واتساب).'],
+                     ['fContact', contact, 'فضلاً اكتب اسم مسؤول التواصل.']];
+          var firstBad = null;
+          req.forEach(function(r){
+            var f = setFieldError(r[0], r[1] ? '' : r[2]);
+            if(!r[1] && !firstBad) firstBad = f;
+          });
+          if(firstBad){
             toast('فضلاً أكمل جميع الحقول قبل الإرسال.');
+            firstBad.focus();
             return;
           }
           var regRef = 'SCR-REG-' + Math.floor(100000 + Math.random() * 900000);
@@ -397,6 +435,13 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
         if(grid && detail){
           grid.addEventListener('click', function(e){
             if(e.target.closest('[data-bid]')) return;
+            var db = e.target.closest('[data-detail]');
+            if(db){
+              var dcard = grid.querySelector('.lot[data-id="' + db.getAttribute('data-detail') + '"]');
+              if(dcard){ currentId = db.getAttribute('data-detail'); fillFromCard(dcard);
+                detail.classList.add('show'); detail.scrollIntoView({ behavior:'smooth' }); }
+              return;
+            }
             var card = e.target.closest('.lot');
             if(!card) return;
             currentId = card.getAttribute('data-id');
@@ -422,4 +467,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
         }
         var closeBtn = document.getElementById('ldClose');
         if(closeBtn){ closeBtn.addEventListener('click', function(){ detail.classList.remove('show'); }); }
+        document.addEventListener('keydown', function(e){
+          if(e.key === 'Escape' && detail && detail.classList.contains('show')){
+            detail.classList.remove('show');
+            var back = grid ? grid.querySelector('[data-detail="' + currentId + '"]') : null;
+            if(back) back.focus();
+          }
+        });
       })();
