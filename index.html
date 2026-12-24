@@ -344,6 +344,7 @@
             <button data-filter="surplus">رواكد مخازن</button>
           </div>
           <div class="lots" id="lotsGrid"></div>
+          <p id="lotsEmpty" role="status" hidden style="text-align:center;color:var(--muted);font-weight:600;padding:1.2rem 0">لا توجد قوائم مطابقة لبحثك أو تصنيفك الحالي — جرّب كلمة أخرى أو اختر «الكل».</p>
         </div>
       </section>
 
@@ -708,7 +709,8 @@
                   </div>
                   <div class="field">
                     <label for="fEmail">البريد الإلكتروني (اختياري)</label>
-                    <input id="fEmail" type="email" inputmode="email" placeholder="name@company.com" />
+                    <input id="fEmail" type="email" inputmode="email" placeholder="name@company.com" aria-describedby="fEmail-error" />
+                    <p class="field-error" id="fEmail-error" role="alert" hidden></p>
                   </div>
                 </div>
                 <button class="btn btn-green" type="submit" style="width:100%">سجّل اهتمامي — أخبرني عند الإطلاق</button>

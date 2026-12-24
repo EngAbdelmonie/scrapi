@@ -9,8 +9,8 @@
   var KEY = "cookie-consent-analytics";
   var lang = (document.documentElement.lang || "ar").toLowerCase().indexOf("en") === 0 ? "en" : "ar";
   var T = {
-    ar: { msg: "نستخدم كوكيز تحليلية لفهم زيارات موقعنا وتحسينه. توافق؟", ok: "أوافق", no: "أرفض", priv: "سياسة الخصوصية", href: "/scrapi/privacy.html" },
-    en: { msg: "We use analytics cookies to understand visits to our site and improve it. Do you agree?", ok: "Accept", no: "Reject", priv: "Privacy Policy", href: "/scrapi/privacy.html" }
+    ar: { msg: "نستخدم كوكيز تحليلية لفهم زيارات موقعنا وتحسينه. توافق؟", ok: "أوافق", no: "أرفض", priv: "سياسة الخصوصية", href: "privacy.html" },
+    en: { msg: "We use analytics cookies to understand visits to our site and improve it. Do you agree?", ok: "Accept", no: "Reject", priv: "Privacy Policy", href: "privacy.html" }
   }[lang];
   function loadGA() {
     if (window.__gaLoaded) return; window.__gaLoaded = true;

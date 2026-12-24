@@ -1,6 +1,6 @@
 // Service Worker — راكدلي Rakidly
 // PWA: تخزين هيكل التطبيق للعمل دون اتصال.
-var CACHE = 'rakidly-v11';
+var CACHE = 'rakidly-v12';
 var CORE = [
   './',
   './index.html',
