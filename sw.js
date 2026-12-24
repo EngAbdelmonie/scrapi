@@ -1,6 +1,6 @@
 // Service Worker — راكدلي Rakidly
 // PWA: تخزين هيكل التطبيق للعمل دون اتصال.
-var CACHE = 'rakidly-v12';
+var CACHE = 'rakidly-v13';
 var CORE = [
   './',
   './index.html',
@@ -9,6 +9,15 @@ var CORE = [
   './auction-rules.html',
   './iron.html',
   './aluminum.html',
+  './en/',
+  './en/index.html',
+  './en/iron.html',
+  './en/aluminum.html',
+  './en/terms.html',
+  './en/privacy.html',
+  './en/auction-rules.html',
+  './en/site-en.css',
+  './en/site-en.js',
   './assets/site.css',
   './assets/site.js',
   './manifest.webmanifest',

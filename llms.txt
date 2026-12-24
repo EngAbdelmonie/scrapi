@@ -1,11 +1,24 @@
 # راكدلي Rakidly
 
 > سوق الخردة والرواكد الصناعية وفائض المخازن بين المنشآت الموثقة بالسجل التجاري — مصر والخليج والعالم. أحد مشاريع إدارلي Idarly. الإطلاق التجريبي قريباً.
+> Rakidly is the B2B marketplace for scrap, industrial surplus and warehouse dead stock between CR-verified establishments — Egypt, the Gulf and the world. A project of Idarly. Pilot launch coming soon.
 
-## الصفحات
+## الصفحات العربية (Arabic pages)
 - [الرئيسية](https://engabdelmonie.github.io/scrapi/)
 - [الحديد](https://engabdelmonie.github.io/scrapi/iron.html)
 - [الألومنيوم](https://engabdelmonie.github.io/scrapi/aluminum.html)
 - [الشروط والأحكام](https://engabdelmonie.github.io/scrapi/terms.html)
 - [سياسة الخصوصية](https://engabdelmonie.github.io/scrapi/privacy.html)
 - [قواعد المزادات](https://engabdelmonie.github.io/scrapi/auction-rules.html)
+
+## English pages
+- [Home](https://engabdelmonie.github.io/scrapi/en/)
+- [Iron & Steel](https://engabdelmonie.github.io/scrapi/en/iron.html)
+- [Aluminium](https://engabdelmonie.github.io/scrapi/en/aluminum.html)
+- [Terms & Conditions](https://engabdelmonie.github.io/scrapi/en/terms.html)
+- [Privacy Policy](https://engabdelmonie.github.io/scrapi/en/privacy.html)
+- [Auction Rules](https://engabdelmonie.github.io/scrapi/en/auction-rules.html)
+
+## Social
+- [Facebook](https://www.facebook.com/rakidly)
+- [Instagram](https://www.instagram.com/rakidlyofficial)
