@@ -30,6 +30,7 @@
           --muted:#93a9bd;
           --line:#2a405a;
           --green-soft:#3d2410;
+          --green-strong:#ffb27a;
           --shadow:0 18px 40px -18px rgba(0,0,0,.6);
         }
       }
@@ -331,19 +332,19 @@
       .phone-top{ background:var(--deep); color:#fff; padding:1rem 1.1rem .9rem; }
       .phone-top b{ font-size:1.05rem; }
       .phone-top span{ display:block; font-size:.78rem; color:var(--on-deep-muted); }
-      .phone-search{ margin:.8rem 1rem 0; background:#fff; border:1px solid #dce7e1; border-radius:10px; padding:.42rem .7rem; font-size:.8rem; color:#8d9cab; }
+      .phone-search{ margin:.8rem 1rem 0; background:#fff; border:1px solid #dce7e1; border-radius:10px; padding:.42rem .7rem; font-size:.8rem; color:#52687c; }
       .phone-chips{ display:flex; gap:.4rem; padding:.7rem 1rem 0; }
       .phone-chips i{ font-style:normal; font-size:.72rem; font-weight:700; background:#fde7d3; color:#9a3412; padding:.18rem .6rem; border-radius:999px; }
-      .phone-chips i.off{ background:#e6ebf0; color:#6b7f79; }
+      .phone-chips i.off{ background:#e6ebf0; color:#4d6159; }
       .phone-lot{ display:flex; gap:.7rem; margin:.8rem 1rem 0; background:#fff; border:1px solid #dde4ec; border-radius:14px; padding:.6rem; align-items:center; }
       .phone-lot img{ width:56px; height:56px; border-radius:10px; object-fit:cover; }
       .phone-lot b{ font-size:.82rem; display:block; line-height:1.5; }
-      .phone-lot span{ font-size:.72rem; color:#6b7f79; display:block; }
+      .phone-lot span{ font-size:.72rem; color:#4d6159; display:block; }
       .phone-lot .bid{ margin-inline-start:auto; background:var(--green); color:#fff; font-weight:700; font-size:.74rem; border-radius:8px; padding:.32rem .6rem; white-space:nowrap; }
       .phone-stats{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:.9rem 1rem 1.1rem; }
       .phone-stats div{ background:#fff; border:1px solid #dde4ec; border-radius:12px; padding:.55rem .7rem; }
       .phone-stats b{ display:block; font-size:1rem; line-height:1.3; }
-      .phone-stats span{ font-size:.7rem; color:#6b7f79; }
+      .phone-stats span{ font-size:.7rem; color:#4d6159; }
 
       /* Why */
       .why{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }

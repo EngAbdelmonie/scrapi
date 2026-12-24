@@ -48,7 +48,7 @@
           if(e){ e.textContent = msg || ''; e.hidden = !msg; }
           return f;
         }
-        ['coName','fCompany','fCity','fCat','fPhone','fContact'].forEach(function(id){
+        ['coName','fCompany','fCity','fCat','fPhone','fContact','fEmail'].forEach(function(id){
           var f = document.getElementById(id);
           if(f){ f.addEventListener('input', function(){ setFieldError(id, ''); });
                  f.addEventListener('change', function(){ setFieldError(id, ''); }); }
@@ -198,25 +198,33 @@
           lot.mine = true;
           if(lot.endsAt - Date.now() < 30000){ lot.endsAt = Date.now() + 30000; }
           renderLots();
-          applyFilter(currentFilter);
+          applyFilter();
           tick();
+          if(typeof syncCheckout === 'function') syncCheckout();
           toast('عرض محاكاة توضيحي: ' + fmt(lot.bid) + ' ر.س — أنت الأعلى الآن في «' + lot.kind + '»');
         });
 
-        /* ---------- Filters ---------- */
+        /* ---------- Filters + search (unified: both apply together) ---------- */
         var currentFilter = 'all';
+        var currentQuery = '';
         function applyFilter(f){
-          currentFilter = f;
+          if(typeof f === 'string') currentFilter = f;
+          var visible = 0;
           grid.querySelectorAll('.lot').forEach(function(card){
-            var show = (f === 'all' || card.getAttribute('data-cat') === f);
+            var show = (currentFilter === 'all' || card.getAttribute('data-cat') === currentFilter)
+              && (!currentQuery || card.textContent.indexOf(currentQuery) !== -1);
             card.classList.toggle('hidden-lot', !show);
+            if(show) visible += 1;
           });
           document.querySelectorAll('#lotFilters button').forEach(function(b){
-            var on = b.getAttribute('data-filter') === f;
+            var on = b.getAttribute('data-filter') === currentFilter;
             b.classList.toggle('active', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
+          var empty = document.getElementById('lotsEmpty');
+          if(empty) empty.hidden = visible !== 0;
         }
+        window.__rakidlySearch = function(q){ currentQuery = (q || '').trim(); applyFilter(); };
         document.getElementById('lotFilters').addEventListener('click', function(e){
           var b = e.target.closest('button[data-filter]');
           if(b) applyFilter(b.getAttribute('data-filter'));
@@ -279,6 +287,13 @@
           opt.textContent = l.kind + ' — ' + l.title + ' · أعلى عرض ' + fmt(l.bid) + ' ر.س';
           coLot.appendChild(opt);
         });
+        function syncCheckout(){
+          Array.prototype.forEach.call(coLot.options, function(opt){
+            var l = lots.filter(function(x){ return String(x.id) === opt.value; })[0];
+            if(l) opt.textContent = l.kind + ' — ' + l.title + ' · أعلى عرض ' + fmt(l.bid) + ' ر.س';
+          });
+          syncAmount();
+        }
         function currentLot(){
           var id = parseInt(coLot.value, 10);
           return lots.filter(function(l){ return l.id === id; })[0] || lots[0];
@@ -297,7 +312,7 @@
           var lot = currentLot();
           var m = payMethods[currentPay];
           var ref = 'SCP-PAY-' + Math.floor(100000 + Math.random() * 900000);
-          lastPaySummary = 'طلب إتمام صفقة — راكدلي Rakidly\nرقم المرجع: ' + ref
+          lastPaySummary = 'أنا جاي من صفحة راكدلي\nطلب إتمام صفقة — راكدلي Rakidly\nرقم المرجع: ' + ref
             + '\nالصفقة: ' + lot.kind + ' — ' + lot.title
             + '\nالكمية: ' + lot.qty + ' · المدينة: ' + lot.city
             + '\nقيمة الصفقة: ' + fmt(lot.bid) + ' ر.س'
@@ -366,8 +381,27 @@
             firstBad.focus();
             return;
           }
+          var phoneDigits = phone.replace(/[\s\-()]/g, '');
+          var phoneOk = /^05\d{8}$/.test(phoneDigits)
+            || /^\+9665\d{8}$/.test(phoneDigits)
+            || /^009665\d{8}$/.test(phoneDigits)
+            || /^\+\d{8,15}$/.test(phoneDigits);
+          if(!phoneOk){
+            var pf = setFieldError('fPhone', 'فضلاً اكتب رقم جوال صحيحًا، مثال: 05xxxxxxxx أو بصيغة دولية +9665xxxxxxxx.');
+            toast('فضلاً اكتب رقم جوال صحيحًا قبل الإرسال.');
+            if(pf) pf.focus();
+            return;
+          }
+          setFieldError('fPhone', '');
+          if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+            var ef = setFieldError('fEmail', 'فضلاً اكتب بريدًا إلكترونيًا صحيحًا، مثال: name@company.com — أو اتركه فارغًا.');
+            toast('فضلاً اكتب بريدًا إلكترونيًا صحيحًا أو اتركه فارغًا.');
+            if(ef) ef.focus();
+            return;
+          }
+          setFieldError('fEmail', '');
           var regRef = 'SCR-REG-' + Math.floor(100000 + Math.random() * 900000);
-          lastSummary = 'طلب تسجيل في راكدلي Rakidly\nرقم المرجع: ' + regRef + '\nنوع الحساب: ' + accountType
+          lastSummary = 'أنا جاي من صفحة راكدلي\nطلب تسجيل في راكدلي Rakidly\nرقم المرجع: ' + regRef + '\nنوع الحساب: ' + accountType
             + '\nالشركة: ' + company + '\nالمدينة: ' + city
             + '\nالنشاط الأساسي: ' + cat + '\nالجوال: ' + phone
             + '\nمسؤول التواصل: ' + contact
@@ -400,17 +434,11 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
         if(form && input){
           form.addEventListener('submit', function(e){
             e.preventDefault();
-            var q = input.value.trim();
-            document.querySelectorAll('#lotsGrid .lot').forEach(function(card){
-              var show = !q || card.textContent.indexOf(q) !== -1;
-              card.classList.toggle('hidden-lot', !show);
-            });
+            if(window.__rakidlySearch) window.__rakidlySearch(input.value);
             document.getElementById('auctions').scrollIntoView({ behavior:'smooth' });
           });
           input.addEventListener('input', function(){
-            if(!input.value.trim()){
-              document.querySelectorAll('#lotsGrid .lot').forEach(function(c){ c.classList.remove('hidden-lot'); });
-            }
+            if(window.__rakidlySearch) window.__rakidlySearch(input.value);
           });
         }
         var detail = document.getElementById('lotDetail');
@@ -429,8 +457,21 @@ if('serviceWorker' in navigator){ window.addEventListener('load',function(){ nav
           var bid = card.querySelector('.lot-bid b');
           document.getElementById('ldBid').textContent = bid ? bid.textContent : '—';
           var timer = card.querySelector('[data-countdown]');
-          document.getElementById('ldMeta').textContent = (meta[2] ? meta[2].textContent.trim() : '') + (timer ? ' · ينتهي خلال ' + timer.textContent : '');
+          detailMetaPrefix = meta[2] ? meta[2].textContent.trim() : '';
+          document.getElementById('ldMeta').textContent = detailMetaPrefix + (timer ? ' · ينتهي خلال ' + timer.textContent : '');
         }
+        var detailMetaPrefix = '';
+        setInterval(function(){
+          if(!detail || !detail.classList.contains('show') || !currentId) return;
+          var g = document.getElementById('lotsGrid');
+          var t = g ? g.querySelector('[data-countdown="' + currentId + '"]') : null;
+          var card = g ? g.querySelector('.lot[data-id="' + currentId + '"]') : null;
+          if(t) document.getElementById('ldMeta').textContent = detailMetaPrefix + ' · ينتهي خلال ' + t.textContent;
+          if(card){
+            var bid = card.querySelector('.lot-bid b');
+            if(bid) document.getElementById('ldBid').textContent = bid.textContent;
+          }
+        }, 1000);
         var grid = document.getElementById('lotsGrid');
         if(grid && detail){
           grid.addEventListener('click', function(e){
